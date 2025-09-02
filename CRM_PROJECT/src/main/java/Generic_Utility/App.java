@@ -1,4 +1,4 @@
-package A11_SELENIUM_PROJECT.CRM_PROJECT;
+package Generic_Utility;
 
 /**
  * Hello world!

@@ -36,7 +36,7 @@ public static void main(String[] args) throws IOException, InterruptedException 
 	Workbook wb = WorkbookFactory.create(fis1);
 	Sheet sh = wb.getSheet("aman");
 	
-	String org = sh.getRow(1).getCell(0).getStringCellValue() + (int) (Math.random() * 9999);
+	String org = sh.getRow(8).getCell(0).getStringCellValue() + (int) (Math.random() * 9999);
 	System.out.println(org);
 	
 	
