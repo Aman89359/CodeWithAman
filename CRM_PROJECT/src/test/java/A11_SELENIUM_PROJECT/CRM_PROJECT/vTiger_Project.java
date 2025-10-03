@@ -1,28 +1,54 @@
 package A11_SELENIUM_PROJECT.CRM_PROJECT;
 
-import java.time.Duration;
+import java.io.IOException;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.Test;
+
+import Generic_Utility.FileUtility;
+import Generic_Utility.webDriverUtility;
+import POM_repository.loginPage;
 
 public class vTiger_Project {
-public static void main(String[] args) throws InterruptedException {
-	WebDriver driver = new ChromeDriver();
-	driver.manage().window().maximize();
-	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
-	driver.get("https://www.naukri.com/nlogin/login?URL=//www.naukri.com/mnjuser/profile?id=&altresid");
-	
-	driver.findElement(By.id("register_Layer")).click();
-	driver.findElement(By.xpath("//*[@id=\"root\"]/div/div/div[2]/div/div/div[1]/form/div[2]/div[4]/div[2]/div[1]")).click();
-	WebElement up = driver.findElement(By.linkText("Upload Resume"));
-	up.sendKeys("\"C:\\Users\\Admin\\Pictures\\Screenshots\\Screenshot 2025-08-13 183026.png\"");
-	
-	
-	
-	
-	
-	Thread.sleep(5000);
-}
+	@Test
+	public void OrgName() throws InterruptedException, IOException {
+		FileUtility fu = new FileUtility();
+		String BROWSER = fu.getDataFromPropertiesFile("bro");
+		String URL = fu.getDataFromPropertiesFile("url");
+		String UserName = fu.getDataFromPropertiesFile("un");
+		String PassWord = fu.getDataFromPropertiesFile("pwd");
+
+		WebDriver driver = null;
+		if (BROWSER.equals("chrome")) {
+			driver = new ChromeDriver();
+		} else if (BROWSER.equals("edge")) {
+			driver = new EdgeDriver();
+		} else if (BROWSER.equals("firefox")) {
+			driver = new FirefoxDriver();
+		} else {
+			driver = new ChromeDriver();
+		}
+		webDriverUtility WDUtility = new webDriverUtility(driver);
+		
+		driver.get(URL);
+		WDUtility.maximizeWindow();
+		WDUtility.implicit();
+
+//	login
+		loginPage cp = new loginPage(driver);
+		WebElement username = cp.getUn();
+		WebElement pwd = cp.getPwd();
+		WebElement loginbtn = cp.getLoginbtn();
+
+		username.sendKeys(UserName);
+		pwd.sendKeys(PassWord);
+		loginbtn.click();
+
+		Thread.sleep(5000);
+		driver.quit();
+	}
 }

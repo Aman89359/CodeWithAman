@@ -8,8 +8,39 @@ import org.apache.poi.EncryptedDocumentException;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 
 public class FileUtility {
+	
+	
+	public WebDriver Details() throws IOException{
+//    	For properties file details fetch
+		FileInputStream fis = new FileInputStream(
+				"C:\\Users\\Admin\\eclipse-workspace\\CRM_PROJECT\\src\\main\\resources\\commands.properties");
+		Properties pObj = new Properties();
+		pObj.load(fis);
+
+
+		String BROWSER = pObj.getProperty("bro");
+		String URL = pObj.getProperty("url");
+		String USERNAME = pObj.getProperty("un");
+		String PASSWORD = pObj.getProperty("pwd");
+
+		WebDriver driver = null;
+		if (BROWSER.equals("chrome")) {
+			driver = new ChromeDriver();
+		} else if (BROWSER.equals("edge")) {
+			driver = new EdgeDriver(); 
+		} else if (BROWSER.equals("firefox")) {
+			driver = new FirefoxDriver();
+		} else {
+			driver = new ChromeDriver();
+		}
+		return driver;
+	}
 	public String getDataFromPropertiesFile(String key) throws IOException {
 
 		FileInputStream fis = new FileInputStream(
@@ -52,10 +83,10 @@ public class FileUtility {
 		return value;
 	}
 		
-		public static void main(String[] args) throws EncryptedDocumentException, IOException {
-			FileUtility fileUtil = new FileUtility();
-			int value1 = fileUtil.getNumericDataFromExcelFile("Org", 1, 1);
-			System.out.println(value1);
-		}
+//		public static void main(String[] args) throws EncryptedDocumentException, IOException {
+//			FileUtility fileUtil = new FileUtility();
+//			int value1 = fileUtil.getNumericDataFromExcelFile("Org", 1, 1);
+//			System.out.println(value1);
+//		}
 	}
 
